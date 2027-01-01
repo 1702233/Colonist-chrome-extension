@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Game Chat Resource Tracker",
+  "version": "0.1.0",
+  "description": "Tracks player resources from game chat.",
+  "permissions": [],
+  "host_permissions": [
+    "https://colonist.io/*",
+    "https://www.colonist.io/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://colonist.io/*",
+        "https://www.colonist.io/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "Resource tracker"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.css",
+        "assets/lumber.png",
+        "assets/brick.png",
+        "assets/wool.png",
+        "assets/grain.png",
+        "assets/ore.png"
+      ],
+      "matches": [
+        "https://colonist.io/*",
+        "https://www.colonist.io/*"
+      ]
+    }
+  ]
+}
